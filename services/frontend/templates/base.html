@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} - Campus Shop</title>
+  <style>
+    body{font-family:system-ui,sans-serif;max-width:860px;margin:0 auto;padding:1rem;color:#1d2733}
+    header{display:flex;gap:1.5rem;align-items:baseline;border-bottom:1px solid #ccd3da}
+    table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.5rem;border-bottom:1px solid #e3e7eb}
+    input{padding:.35rem}input[type=number]{width:4rem}button{padding:.4rem .8rem;background:#17533f;color:#fff;border:0;border-radius:4px}
+    footer{margin-top:2rem;color:#5a6672;font-size:.9rem}
+  </style>
+</head>
+<body>
+  <header><h1>Campus Shop</h1><nav><a href="/">Products</a> <a href="/orders" id="orders-link">Orders</a></nav></header>
+  <main>{% block main %}{% endblock %}</main>
+  <footer>Version <span id="version">{{ version }}</span></footer>
+</body>
+</html>

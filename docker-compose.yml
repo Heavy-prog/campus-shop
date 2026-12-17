@@ -1,0 +1,32 @@
+# Throwaway copy of the application used by the functional testing stage.
+services:
+  db:
+    image: postgres:16-alpine
+    environment: {POSTGRES_USER: shop, POSTGRES_PASSWORD: test-only, POSTGRES_DB: shop}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U shop"]
+      interval: 2s
+      retries: 30
+  catalog:
+    image: ${REGISTRY}/shop-catalog:${TAG}
+    environment: {DATABASE_URL: "postgresql+psycopg://shop:test-only@db/shop"}
+    depends_on: {db: {condition: service_healthy}}
+  orders:
+    image: ${REGISTRY}/shop-orders:${TAG}
+    environment:
+      DATABASE_URL: "postgresql+psycopg://shop:test-only@db/shop"
+      CATALOG_URL: http://catalog:5001
+    depends_on: {db: {condition: service_healthy}}
+  frontend:
+    image: ${REGISTRY}/shop-frontend:${TAG}
+    environment: {CATALOG_URL: "http://catalog:5001", ORDERS_URL: "http://orders:5002"}
+    depends_on: [catalog, orders]
+  functional-tests:
+    build: tests/functional
+    image: shop-functional-tests
+    profiles: [test]
+    user: "${HOST_UID:-1000}"
+    shm_size: 512m
+    environment: {BASE_URL: "http://frontend:5000", EXPECTED_VERSION: "${TAG}", HOME: /tmp}
+    volumes: ["./reports/functional:/reports"]
+    depends_on: [frontend]

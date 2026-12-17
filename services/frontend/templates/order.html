@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Order {{ order.id }}{% endblock %}
+{% block main %}<h2 id="confirmation">Order {{ order.id }} confirmed</h2>
+<p><span id="customer">{{ order.customer }}</span> ordered <span id="quantity">{{ order.quantity }}</span> x
+<span id="product">{{ order.product_name }}</span>. Total: <strong id="total">{{ order.total_cents|money }}</strong></p>{% endblock %}
