@@ -23,7 +23,15 @@ for name in postgres catalog orders frontend; do
     kubectl -n shop rollout status "deployment/$name" --timeout=300s
 done
 if $updating; then stop_probe; fi
-curl -fsS --retry 10 --retry-all-errors --retry-delay 3 "$APP_URL/healthz" | grep "\"$TAG\""
-curl -fsS "$APP_URL/orders" >/dev/null && echo "Shop, catalog, orders and database answer"
+# Routing to new pods can lag a few seconds behind their readiness.
+for path in /healthz / /orders; do
+    curl -fsS -o /dev/null --retry 10 --retry-all-errors --retry-delay 3 "$APP_URL$path"
+done
+curl -fsS "$APP_URL/healthz" | grep "\"$TAG\""
+echo "Shop, catalog, orders and database answer"
+# The autoscaler needs CPU readings before it can act.
+for hpa in catalog frontend; do
+    kubectl -n shop wait "hpa/$hpa" --for=condition=ScalingActive --timeout=180s
+done
 kubectl -n shop get deployments,pods,services,hpa,pvc
 kubectl get pv shop-postgres-pv
