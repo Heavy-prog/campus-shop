@@ -12,7 +12,7 @@ pipeline {
         timeout(time: 3, unit: 'HOURS')
     }
     environment {
-        REGISTRY = 'DOCKERHUB_USER'
+        REGISTRY = 'adminsufi'
         TAG = "v${env.BUILD_NUMBER}"
         COMPOSE_PROJECT_NAME = "shop-test-${env.BUILD_NUMBER}"
     }
