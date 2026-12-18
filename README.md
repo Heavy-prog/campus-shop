@@ -24,7 +24,7 @@ Use an Amazon Linux 2023 x86_64 EC2 instance with 2 vCPUs, 8 GB of memory and a 
 
 Code Fetch, Code Build, Unit Testing, Docker Images, Functional Testing, Kubernetes Deployment, Prometheus and Grafana, Fault Recovery Check, Load and Scaling Check, Cleanup. A failed stage stops the ones after it.
 
-To demonstrate a rolling update, run one build with `RUN_CLEANUP` off, then push a change. The next build updates the running shop and fails if any request fails during the update.
+To demonstrate a rolling update, run one build with `RUN_CLEANUP` off, then push a change. The next build updates the running shop and fails if any request fails during the update. A change to the database Deployment restarts the only database pod, so that update does interrupt the shop.
 
 To bring the last good version back after a cleanup or a server restart, run `scripts/go_online.sh` as the `jenkins` user.
 

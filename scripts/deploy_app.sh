@@ -11,7 +11,8 @@ if ! kubectl -n shop get secret shop-db >/dev/null 2>&1; then
     kubectl -n shop create secret generic shop-db --from-literal=password="$(openssl rand -hex 16)"
 fi
 updating=false
-if kubectl -n shop get deployment frontend >/dev/null 2>&1; then
+# CHECK_UPDATE=false skips the availability check, for a shop that is down to begin with.
+if [ "${CHECK_UPDATE:-true}" = true ] && kubectl -n shop get deployment frontend >/dev/null 2>&1; then
     updating=true
     echo "Rolling update from $(kubectl -n shop get deployment frontend -o jsonpath='{.spec.template.spec.containers[0].image}')"
     start_probe reports/rolling-update.log

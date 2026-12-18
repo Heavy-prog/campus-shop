@@ -11,6 +11,6 @@ if [ -z "${TAG:-}" ]; then
 fi
 export TAG
 echo "Putting $REGISTRY/shop-*:$TAG online"
-bash scripts/deploy_app.sh
+CHECK_UPDATE=false bash scripts/deploy_app.sh
 bash scripts/deploy_monitoring.sh
 echo "ONLINE: $TAG"
