@@ -26,6 +26,8 @@ Code Fetch, Code Build, Unit Testing, Docker Images, Functional Testing, Kuberne
 
 To demonstrate a rolling update, run one build with `RUN_CLEANUP` off, then push a change. The next build updates the running shop and fails if any request fails during the update.
 
+To bring the last good version back after a cleanup or a server restart, run `scripts/go_online.sh` as the `jenkins` user.
+
 ## Unit tests
 
     cd services/catalog

@@ -48,6 +48,8 @@ def test_order_is_confirmed_and_reduces_stock(browser, base_url):
 
 def test_order_appears_in_order_list(browser, base_url):
     order(browser, base_url, "Wireless Mouse", "List Checker", 1)
+    # Every page has the link, so first wait for the confirmation page.
+    browser.find_element(By.ID, "confirmation")
     browser.find_element(By.ID, "orders-link").click()
     assert "List Checker" in browser.find_element(By.CSS_SELECTOR, "tr.order").text
 
