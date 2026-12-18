@@ -23,6 +23,8 @@ trap 'set_max 5' EXIT
 set_max 1; single_replicas
 run normal "$NORMAL"
 run high-one-replica "$HIGH"
+# Let the CPU readings fall, so that scaling starts from an idle shop.
+sleep 90
 set_max 5
 run high-autoscaled "$HIGH"
 echo "Replicas during the autoscaled run:"; cat "$OUT/high-autoscaled-replicas.log"

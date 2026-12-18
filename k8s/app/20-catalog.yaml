@@ -43,5 +43,5 @@ spec:
           # Keep serving while the Service stops routing to this pod.
           lifecycle: {preStop: {exec: {command: [sleep, "5"]}}}
           resources:
-            requests: {cpu: 100m, memory: 96Mi}
+            requests: {cpu: 70m, memory: 96Mi}
             limits: {cpu: 250m, memory: 192Mi}
